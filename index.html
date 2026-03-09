@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Maya OS</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Inter, sans-serif;
+background:#F5F5F5;
+display:flex;
+height:100vh;
+}
+
+.sidebar{
+width:250px;
+background:white;
+padding:20px;
+box-shadow:2px 0px 10px rgba(0,0,0,0.05);
+display:flex;
+flex-direction:column;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+margin-bottom:30px;
+color:#2F5D7C;
+}
+
+.menu button{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border:none;
+border-radius:8px;
+background:#EAEAEA;
+cursor:pointer;
+}
+
+.menu button:hover{
+background:#3A86FF;
+color:white;
+}
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+padding:20px;
+font-weight:bold;
+background:white;
+box-shadow:0px 2px 10px rgba(0,0,0,0.05);
+}
+
+.chat{
+flex:1;
+padding:20px;
+overflow:auto;
+}
+
+.message{
+background:white;
+padding:12px;
+border-radius:10px;
+margin-bottom:10px;
+max-width:600px;
+}
+
+.user{
+background:#3A86FF;
+color:white;
+margin-left:auto;
+}
+
+.input-area{
+display:flex;
+padding:20px;
+background:white;
+}
+
+input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+button.send{
+margin-left:10px;
+padding:12px 20px;
+border:none;
+background:#2F5D7C;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+Maya OS
+</div>
+
+<div class="menu">
+<button>Novo Chat</button>
+<button>Histórico</button>
+<button>Projetos</button>
+<button>Configurações</button>
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+Maya Assistant
+</div>
+
+<div class="chat" id="chat">
+</div>
+
+<div class="input-area">
+
+<input id="message" placeholder="Digite sua mensagem...">
+
+<button class="send" onclick="sendMessage()">Enviar</button>
+
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let input = document.getElementById("message")
+let chat = document.getElementById("chat")
+
+let userMsg = document.createElement("div")
+userMsg.className = "message user"
+userMsg.innerText = input.value
+
+chat.appendChild(userMsg)
+
+let botMsg = document.createElement("div")
+botMsg.className = "message"
+botMsg.innerText = "Maya está pensando..."
+
+chat.appendChild(botMsg)
+
+input.value = ""
+
+chat.scrollTop = chat.scrollHeight
+
+}
+
+</script>
+
+</body>
+</html>
